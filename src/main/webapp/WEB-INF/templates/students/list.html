@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/base :: head}">
+    <title>Students</title>
+</head>
+
+<body th:replace="~{layout/base :: body(activePage='students', pageTitle='Students', content=~{::main-content})}">
+    <th:block th:fragment="main-content">
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">All Students</span>
+                <a th:href="@{/students/new}" class="btn btn-primary btn-sm">➕ Add Student</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Enrolled</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${#lists.isEmpty(students)}">
+                            <td colspan="8" style="text-align:center;color:var(--text-muted);padding:32px;">No students
+                                found.</td>
+                        </tr>
+                        <tr th:each="s : ${students}">
+                            <td><span class="badge badge-primary" th:text="${s.studentId}"></span></td>
+                            <td th:text="${s.fullName}"></td>
+                            <td th:text="${s.email}"></td>
+                            <td th:text="${s.phone}"></td>
+                            <td><span class="badge badge-accent" th:text="${s.departmentName ?: 'N/A'}"></span></td>
+                            <td th:text="${'Year ' + s.yearOfStudy}"></td>
+                            <td th:text="${s.enrollmentDate}"></td>
+                            <td>
+                                <a th:href="@{/students/edit/{id}(id=${s.id})}" class="btn btn-sm btn-edit">✏️ Edit</a>
+                                <a th:href="@{/students/delete/{id}(id=${s.id})}" class="btn btn-sm btn-delete"
+                                    onclick="return confirm('Delete this student?')">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </th:block>
+</body>
+
+</html>
