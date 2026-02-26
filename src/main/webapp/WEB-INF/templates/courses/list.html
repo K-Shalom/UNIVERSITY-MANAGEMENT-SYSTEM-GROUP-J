@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/base :: head}">
+    <title>Courses</title>
+</head>
+
+<body th:replace="~{layout/base :: body(activePage='courses', pageTitle='Courses', content=~{::main-content})}">
+    <th:block th:fragment="main-content">
+
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">All Courses</span>
+                <a th:href="@{/courses/new}" class="btn btn-primary btn-sm">➕ Add Course</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Course Name</th>
+                            <th>Credits</th>
+                            <th>Department</th>
+                            <th>Lecturer</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${#lists.isEmpty(courses)}">
+                            <td colspan="6" style="text-align:center;color:var(--text-muted);padding:32px;">No courses
+                                found.</td>
+                        </tr>
+                        <tr th:each="c : ${courses}">
+                            <td><span class="badge badge-success" th:text="${c.code}"></span></td>
+                            <td th:text="${c.name}"></td>
+                            <td th:text="${c.credits + ' cr'}"></td>
+                            <td><span class="badge badge-accent" th:text="${c.departmentName ?: 'N/A'}"></span></td>
+                            <td th:text="${c.lecturerName ?: 'Unassigned'}"></td>
+                            <td>
+                                <a th:href="@{/courses/edit/{id}(id=${c.id})}" class="btn btn-sm btn-edit">✏️ Edit</a>
+                                <a th:href="@{/courses/delete/{id}(id=${c.id})}" class="btn btn-sm btn-delete"
+                                    onclick="return confirm('Delete this course?')">🗑️ Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </th:block>
+</body>
+
+</html>

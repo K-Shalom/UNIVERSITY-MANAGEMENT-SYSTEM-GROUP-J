@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{layout/base :: head}">
+    <title>Course Form</title>
+</head>
+
+<body th:replace="~{layout/base :: body(activePage='courses', pageTitle=${formTitle}, content=~{::main-content})}">
+    <th:block th:fragment="main-content">
+
+        <div class="card" style="max-width:760px;">
+            <div class="card-header">
+                <span class="card-title" th:text="${formTitle}">Course Form</span>
+            </div>
+
+            <form th:action="${course.id != 0} ? @{/courses/update} : @{/courses/save}" th:object="${course}"
+                method="post">
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Course Name *</label>
+                        <input type="text" th:field="*{name}" placeholder="e.g. Introduction to Programming" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Course Code *</label>
+                        <input type="text" th:field="*{code}" placeholder="e.g. CS101" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Credits</label>
+                        <select th:field="*{credits}">
+                            <option value="1">1 Credit</option>
+                            <option value="2">2 Credits</option>
+                            <option value="3">3 Credits</option>
+                            <option value="4">4 Credits</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select th:field="*{departmentId}">
+                            <option value="0">-- Select Department --</option>
+                            <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Assigned Lecturer</label>
+                        <select th:field="*{lecturerId}">
+                            <option value="0">-- Select Lecturer --</option>
+                            <option th:each="l : ${lecturers}" th:value="${l.id}" th:text="${l.fullName}"></option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Description</label>
+                        <textarea th:field="*{description}" placeholder="Brief course description..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Save Course</button>
+                    <a th:href="@{/courses}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+    </th:block>
+</body>
+
+</html>
